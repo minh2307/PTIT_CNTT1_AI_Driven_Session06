@@ -1,2 +1,255 @@
-body { font-family: system-ui, sans-serif; margin: 24px; }
-label { display: block; margin-bottom: 8px; }
+* { box-sizing: border-box; }
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 24px;
+  background: #f5f7fa;
+  color: #1f2933;
+}
+
+main { max-width: 1000px; margin: 0 auto; }
+
+h1 { font-size: 1.75rem; margin: 0; }
+h2 { font-size: 1.3rem; margin: 0; }
+h3 { font-size: 1rem; margin: 0; }
+h4 { font-size: 1rem; margin: 0 0 4px; }
+
+.app-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.user-chip {
+  background: #e4e7eb;
+  color: #3e4c59;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 24px;
+  background: #e4e7eb;
+  border-radius: 10px;
+}
+
+.tabs button {
+  border: 0;
+  background: transparent;
+  color: #52606d;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.tabs button.active {
+  background: #fff;
+  color: #1f6feb;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 16px;
+  background: #1f6feb;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+button.ghost {
+  background: #fff;
+  color: #1f6feb;
+  border: 1px solid #b6c2cf;
+}
+
+button.danger {
+  background: #fff;
+  color: #c81e1e;
+  border: 1px solid #f0b4b4;
+}
+
+button.danger:hover { background: #fde8e8; }
+
+label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+  color: #52606d;
+}
+
+input,
+select {
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border: 1px solid #cbd2d9;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.hint {
+  margin: 0;
+  color: #626e7b;
+  font-size: 0.875rem;
+}
+
+.screen-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.screen-head .hint { margin-top: 4px; }
+
+.inline-field {
+  margin: 0;
+  min-width: 180px;
+}
+
+.card,
+.room-card {
+  background: #fff;
+  border: 1px solid #e1e6eb;
+  border-radius: 12px;
+}
+
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.room-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.room-card.selected {
+  border-color: #1f6feb;
+  box-shadow: 0 0 0 3px rgba(31, 111, 235, 0.15);
+}
+
+.room-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.room-title span {
+  background: #eef2f6;
+  color: #626e7b;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.slot-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.875rem;
+  color: #3e4c59;
+}
+
+.slot-list li {
+  display: flex;
+  gap: 8px;
+}
+
+.slot-list li span {
+  color: #1f6feb;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.room-card button { margin-top: auto; }
+
+.booking-form { padding: 20px; }
+
+.booking-form .hint { margin-top: 4px; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0 16px;
+  margin-top: 16px;
+}
+
+.booking-form button { margin-top: 4px; }
+
+.message {
+  margin: 12px 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.message.success { color: #0b7a3b; }
+.message.error { color: #c81e1e; }
+
+.booking-group {
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+
+.booking-group h3 {
+  margin-bottom: 10px;
+  color: #334e68;
+  text-transform: capitalize;
+}
+
+.booking-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid #eef2f6;
+}
+
+.booking-item:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.empty-state {
+  background: #fff;
+  border: 1px dashed #cbd2d9;
+  border-radius: 12px;
+  padding: 32px;
+  text-align: center;
+}
+
+.empty-state p {
+  margin: 0 0 16px;
+  color: #52606d;
+}
