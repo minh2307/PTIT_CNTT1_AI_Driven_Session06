@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>So sánh lượt A và lượt B</title>
+    <style>
+      :root { --line: #d9dee5; --muted: #5b6672; --brand: #b3121b; }
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 28px; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: #1f2933; background: #f4f6f8; }
+      h1 { margin: 0 0 6px; font-size: 24px; }
+      .lead { margin: 0 0 24px; color: var(--muted); }
+      .pair { margin: 0 0 32px; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+      .pair h2 { margin: 0; padding: 14px 18px; font-size: 16px; border-bottom: 1px solid var(--line); }
+      .pair p { margin: 0; padding: 10px 18px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+      .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+      .shot { border-right: 1px solid var(--line); min-width: 0; }
+      .shot:last-child { border-right: 0; }
+      .shot .tag { padding: 8px 14px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #fff; }
+      .shot.a .tag { background: #52606d; }
+      .shot.b .tag { background: var(--brand); }
+      .shot img { display: block; width: 100%; height: auto; }
+      @media (max-width: 760px) { .shots { grid-template-columns: 1fr; } .shot { border-right: 0; border-bottom: 1px solid var(--line); } }
+    </style>
+  </head>
+  <body>
+    <h1>Lượt A và lượt B — cùng một lời giao</h1>
+    <p class="lead">Trái: app-a, không có AGENTS.md. Phải: app-b, có AGENTS.md. Cùng một câu lệnh, mỗi lượt một hội thoại mới.</p>
+
+    <section class="pair">
+      <h2>Màn Phòng họp — ngày 14/12/2026</h2>
+      <div class="shots">
+        <div class="shot a"><div class="tag">Lượt A · app-a</div><img src="luot-a/A-01-rooms.jpeg" alt="Lượt A, màn Phòng họp" /></div>
+        <div class="shot b"><div class="tag">Lượt B · app-b</div><img src="B-02-rooms-14.jpeg" alt="Lượt B, màn Phòng họp" /></div>
+      </div>
+      <p>A: tab xanh dương, "6 chỗ", tình trạng là giờ + tên lịch. B: đỏ #b3121b, 3 mục nav, "Sức chứa: 6 người", "09:00–10:00 đã đặt".</p>
+    </section>
+
+    <section class="pair">
+      <h2>Đặt phòng và màn Lịch của tôi</h2>
+      <div class="shots">
+        <div class="shot a"><div class="tag">Lượt A · app-a</div><img src="luot-a/A-04-my-bookings.jpeg" alt="Lượt A, màn Lịch của tôi" /></div>
+        <div class="shot b"><div class="tag">Lượt B · app-b</div><img src="B-05-my-bookings.jpeg" alt="Lượt B, màn Lịch của tôi" /></div>
+      </div>
+      <p>A: không có nhãn trạng thái, nút Hủy viền hồng, form đặt phòng nằm chung màn. B: nhãn "Đã đặt" xanh nhạt, nút "Hủy lịch" viền đỏ, tách màn "Đặt phòng".</p>
+    </section>
+
+    <section class="pair">
+      <h2>Hủy lịch — hỏi lại và giữ dòng</h2>
+      <div class="shots">
+        <div class="shot a"><div class="tag">Lượt A · app-a</div><img src="luot-a/A-05-after-cancel.jpeg" alt="Lượt A, sau khi hủy" /></div>
+        <div class="shot b"><div class="tag">Lượt B · app-b</div><img src="B-07-after-cancel.jpeg" alt="Lượt B, sau khi hủy" /></div>
+      </div>
+      <p>A: dùng confirm() của trình duyệt rồi xóa hẳn dòng. B: hộp thoại trong app (xem B-06), giữ thẻ với nhãn "Đã hủy", bỏ nút hủy, API vẫn còn bản ghi.</p>
+    </section>
+
+    <section class="pair">
+      <h2>Kiểm giao diện điện thoại — khung 375px</h2>
+      <div class="shots">
+        <div class="shot a"><div class="tag">Lượt A · app-a</div><img src="luot-a/A-06-mobile-375.jpeg" alt="Lượt A, khung 375px" /></div>
+        <div class="shot b"><div class="tag">Lượt B · app-b</div><img src="B-10-mobile-375.jpeg" alt="Lượt B, khung 375px" /></div>
+      </div>
+      <p>Cả hai xếp thẻ một cột, không cuộn ngang; khác nhau ở màu, nav và nội dung thẻ.</p>
+    </section>
+  </body>
+</html>
