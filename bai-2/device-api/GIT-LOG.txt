@@ -1,0 +1,9 @@
+== git log (2 commit của Nam) ==
+671b810 Dọn cấu trúc: hàm dùng chung sang src/lib (upperCode thành normalizeCode), thêm npm run check (test và kiểm tên), bỏ npm run all
+60851ea API mượn thiết bị: xem, mượn, trả /devices (9 test)
+
+== git status lúc nộp (bản agent + AGENTS.md) ==
+ M src/server.js
+?? AGENTS.md
+?? src/routes/checkList.js
+?? test/checkList.test.js

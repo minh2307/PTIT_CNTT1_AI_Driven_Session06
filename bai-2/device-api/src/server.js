@@ -1,10 +1,12 @@
 const http = require('node:http');
 const { replyError } = require('./lib/reply');
 const devices = require('./routes/devices');
+const checkList = require('./routes/checkList');
 
 // Bảng route: đường dẫn cố định đặt trước đường dẫn có :code.
 const routes = [
   { method: 'GET', path: '/devices', handler: devices.onListDevices },
+  { method: 'GET', path: '/devices/checkList', handler: checkList.getCheckList },
   { method: 'GET', path: '/devices/:code', handler: devices.onGetDevice },
   { method: 'POST', path: '/devices/:code/borrow', handler: devices.onBorrowDevice },
   { method: 'POST', path: '/devices/:code/return', handler: devices.onReturnDevice },
